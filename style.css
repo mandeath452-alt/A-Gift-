@@ -1,0 +1,205 @@
+/* =====================
+   RESET
+===================== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  color:white;
+  background:#12070b;
+  overflow-x:hidden;
+}
+
+/* =====================
+   BACKGROUND WORLD
+===================== */
+#world{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  overflow:hidden;
+}
+
+#gradient{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,0,90,.35), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(255,200,120,.25), transparent 40%),
+    linear-gradient(120deg,#14070b,#2b0f19,#3a0f1f);
+  animation:gradientMove 12s infinite alternate ease-in-out;
+}
+
+@keyframes gradientMove{
+  from{filter:hue-rotate(0deg);}
+  to{filter:hue-rotate(25deg);}
+}
+
+#glow{
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at center, rgba(255,150,150,.15), transparent 60%);
+  animation:pulse 4s infinite ease-in-out;
+}
+
+@keyframes pulse{
+  0%,100%{opacity:.5;}
+  50%{opacity:1;}
+}
+
+#hearts,
+#sparkles{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+/* =====================
+   SCENE (SCROLL MODE)
+===================== */
+.scene{
+  min-height:100vh;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px 20px;
+}
+
+/* =====================
+   CARDS
+===================== */
+.card{
+  max-width:650px;
+  padding:22px 30px;
+  margin:12px 0;
+  border-radius:18px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(18px);
+  box-shadow:
+    0 15px 40px rgba(0,0,0,.5),
+    inset 0 1px 0 rgba(255,255,255,.25);
+  line-height:1.7;
+  font-weight:500;
+}
+
+.highlight{
+  font-size:1.4rem;
+  font-weight:700;
+  color:#ffd86f;
+}
+
+h1{
+  margin-bottom:15px;
+  color:#ffd86f;
+}
+
+/* =====================
+   BUTTON
+===================== */
+.next,
+#photoReveal{
+  margin-top:25px;
+  padding:12px 28px;
+  border:none;
+  border-radius:25px;
+  font-weight:700;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff4d6d,#ffd86f);
+  color:#4e260e;
+  transition:.3s;
+}
+
+.next:hover,
+#photoReveal:hover{
+  transform:translateY(-3px) scale(1.05);
+  box-shadow:0 10px 20px rgba(0,0,0,.4);
+}
+
+/* =====================
+   SIGN
+===================== */
+.sign{
+  margin-top:25px;
+  font-style:italic;
+  color:#ffd86f;
+}
+
+/* =====================
+   PHOTO POPUP
+===================== */
+#photoPopup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.5s;
+  z-index:1000;
+}
+
+#photoPopup.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+#lovePhoto{
+  width:300px;
+  max-width:80%;
+  border-radius:18px;
+  box-shadow:0 15px 40px rgba(0,0,0,.6);
+  transform:scale(.5);
+  transition:.5s;
+}
+
+#photoPopup.show #lovePhoto{
+  transform:scale(1);
+}
+/* =============================
+   FINAL LOVE RAIN
+============================= */
+.loveRainHeart{
+  position:fixed;
+  font-size:22px;
+  color:#ff4d6d;
+  text-shadow:0 0 10px #ff4d6d, 0 0 20px #ff4d6d;
+  pointer-events:none;
+  z-index:999;
+  animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+  from{
+    transform:translateY(0);
+    opacity:1;
+  }
+  to{
+    transform:translateY(-120vh);
+    opacity:0;
+  }
+}
+/* ===== STRONG LOVE RAIN UPGRADE ===== */
+
+.loveRainHeart{
+  position:fixed;
+  font-size:30px;
+  pointer-events:none;
+  z-index:999;
+
+  text-shadow:
+    0 0 10px #ff4d6d,
+    0 0 20px #ff4d6d,
+    0 0 40px #ff4d6d,
+    0 0 60px #ff4d6d;
+
+  animation:floatUp linear forwards;
+}
